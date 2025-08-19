@@ -1,0 +1,7 @@
+"0",""
+"0","#week 8 Hospital_meal count"
+"0","week_8_Hospital_meal<-week_8 %>%"
+"0","  count(Hospital_meal)%>%"
+"0","  mutate(percentage=round(n/sum(n)*100, digits = 1))"
+"0","#display week 8 peanuts "
+"0","week_8_Hospital_meal"

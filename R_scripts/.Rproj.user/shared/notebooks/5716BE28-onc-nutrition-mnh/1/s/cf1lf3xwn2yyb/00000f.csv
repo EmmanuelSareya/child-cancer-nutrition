@@ -1,0 +1,4 @@
+"0","feed_dist_df$visits <- factor("
+"0","  feed_dist_df$visits,"
+"0","  levels = c(""Baseline"", ""Week 4"", ""Week 8"", ""Month 6"")"
+"0",")"

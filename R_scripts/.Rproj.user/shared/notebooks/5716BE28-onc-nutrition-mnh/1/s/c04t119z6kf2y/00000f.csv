@@ -1,0 +1,6 @@
+"0",""
+"0","combined_age_df_long <- tidyr::pivot_longer(age_df,"
+"0","                                            cols = c(""Male"", ""Female""), "
+"0","                                            names_to = ""Sex"", "
+"0","                                            values_to = ""Percentage"")"
+"0",""

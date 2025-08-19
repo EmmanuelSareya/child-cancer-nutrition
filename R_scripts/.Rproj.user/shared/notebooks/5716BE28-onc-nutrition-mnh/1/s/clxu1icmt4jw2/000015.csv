@@ -1,0 +1,8 @@
+"0",""
+"0","#other or anatomical tumor"
+"0","other_baseline<-baseline %>%"
+"0","  count(Others_or_Anatomical_tumor)%>%"
+"0","  mutate(percent=round(n/sum(n)*100, digits = 1))"
+"0",""
+"0","#display other or anatomical tumor"
+"0","other_baseline"

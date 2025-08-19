@@ -1,0 +1,7 @@
+"0",""
+"0","#week 8 Smoothie count"
+"0","week_8_Smoothie<-week_8 %>%"
+"0","  count(Smoothie)%>%"
+"0","  mutate(percentage=round(n/sum(n)*100, digits = 1))"
+"0","#display week 8 peanuts "
+"0","week_8_Smoothie"

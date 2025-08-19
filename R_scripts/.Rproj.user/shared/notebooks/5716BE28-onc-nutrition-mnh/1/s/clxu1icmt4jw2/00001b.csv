@@ -1,0 +1,8 @@
+"0",""
+"0","#mucositis"
+"0","mucositis_week_4<-week_4 %>%"
+"0","  count(Mucositis)%>%"
+"0","  mutate(percent=round(n/sum(n)*100, digits = 1))"
+"0",""
+"0","#display mucositis"
+"0","mucositis_week_4"

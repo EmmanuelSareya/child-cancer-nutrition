@@ -1,0 +1,7 @@
+"0",""
+"0","#week 4 f75 count"
+"0","week_4_75<-week_4 %>%"
+"0","  count(F75_F100)%>%"
+"0","  mutate(percentage=round(n/sum(n)*100, digits = 1))"
+"0","#display week 4 f75 "
+"0","week_4_75"

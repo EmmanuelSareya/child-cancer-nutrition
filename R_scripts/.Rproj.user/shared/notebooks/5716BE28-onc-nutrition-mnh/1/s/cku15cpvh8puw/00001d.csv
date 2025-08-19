@@ -1,0 +1,7 @@
+"0",""
+"0","#week 4 Smoothie count"
+"0","week_4_Smoothie<-week_4 %>%"
+"0","  count(Smoothie)%>%"
+"0","  mutate(percentage=round(n/sum(n)*100, digits = 1))"
+"0","#display week 4 smoothie"
+"0","week_4_Smoothie"

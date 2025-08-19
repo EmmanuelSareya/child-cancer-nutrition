@@ -1,0 +1,8 @@
+"0",""
+"0","#Diarrhea"
+"0","dirrhea_month_6<-month_6 %>%"
+"0","  count(Diarrhea)%>%"
+"0","  mutate(percent=round(n/sum(n)*100, digits = 1))"
+"0",""
+"0","#display diarrhea"
+"0","dirrhea_month_6"

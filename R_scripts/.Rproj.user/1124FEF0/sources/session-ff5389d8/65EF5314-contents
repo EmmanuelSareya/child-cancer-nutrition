@@ -1,0 +1,1439 @@
+---
+title: 'Nutritional Support and Feeding Practices in Pediatric Cancer: A Cohort Study
+  at Muhimbili Hospital'
+author: "Emmanuel Elisha"
+date: "2025-08-19"
+output:
+  pdf_document: default
+  html_document:
+    df_print: paged
+---
+
+importing data manipulation and visualization library
+
+```{r}
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+
+```
+
+Importing dataset 
+
+```{r}
+
+baseline<-read.csv("C:/Users/dell/Desktop/onc-nut-data/baseline_data.csv")
+week_4<-read.csv("C:/Users/dell/Desktop/onc-nut-data/week_4_data.csv")
+week_8<-read.csv("C:/Users/dell/Desktop/onc-nut-data/week_8_data.csv")
+month_6<-read.csv("C:/Users/dell/Desktop/onc-nut-data/month_6_data.csv")
+
+
+```
+
+sex frequency and percentage across all visits
+
+```{r}
+baseline_sex<-baseline %>%
+  count(sex) %>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+
+week_4_sex<-week_4 %>%
+  count(sex) %>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display week 4 sex 
+week_4_sex
+week_8_sex<-week_8 %>%
+  count(sex) %>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display week 8 sex 
+week_8_sex
+month_6_sex<-month_6 %>%
+  count(sex) %>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display month 6 sex 
+month_6_sex
+
+```
+ Creating data frame for age across all visits
+ 
+```{r}
+
+age_df <- data.frame(
+  visits = c("Baseline", "Week 4", "Week 8", "Month 6"),
+  Male = c(55.7, 54.5, 53, 51),
+  Female = c(44.3, 45.5, 47, 49)
+)
+
+```
+
+ Reorder factor levels of "visits"
+ 
+```{r}
+
+age_df$visits <- factor(age_df$visits, 
+                        levels = c("Baseline", 
+                                   "Week 4",
+                                   "Week 8", "Month 6"))
+
+```
+ 
+ Reshape the data to long format
+ 
+```{r}
+
+combined_age_df_long <- tidyr::pivot_longer(age_df,
+                                            cols = c("Male", "Female"), 
+                                            names_to = "Sex", 
+                                            values_to = "Percentage")
+
+```
+ 
+ Create the side-by-side bar chart
+ 
+```{r}
+
+
+sex_dist_bar <- ggplot(combined_age_df_long, aes(x = visits, 
+                                                 y = Percentage, 
+                                                 fill = Sex)) +
+  geom_bar(stat = "identity", 
+           position = position_dodge(width = 0.8),
+           width = 0.7) +
+  labs(
+    title = "Sex Distribution Across All Visits",
+    x = "Visits",
+    y = "Percentage"
+  ) +
+  scale_fill_manual(values = c("#cb42f5", 
+                               "#4287f5"), name = "Sex", 
+                    labels = c("Female", "Male")) +
+  theme_classic() +
+  scale_y_continuous(limits = c(0, 60),
+                     breaks = seq(0, 60, by = 10))
+#displaying a sex bar chart
+print(sex_dist_bar)
+
+
+```
+
+
+categorizing age groups across all visit
+
+```{r}
+
+#baseline
+
+baseline_age<-baseline %>%
+  
+  mutate(Age_Group = cut(Age, 
+                         breaks = c(0, 5, 10, 15, 19),
+                         labels = c("0-5", "6-10", 
+                                    "11-15", "16-19"),
+                         include.lowest = TRUE))
+
+#counting age baseline
+baseline_age_count<-baseline_age %>%
+  count(Age_Group)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display age counts
+baseline_age_count
+
+#week 4
+week_4_age<-week_4 %>%
+  mutate(Age_Group = cut(Age, 
+                         breaks = c(0, 5, 10, 15, 19),
+                         labels = c("0-5", "6-10",
+                                    "11-15", "16-19"),
+                         include.lowest = TRUE))
+#counting age week 4
+week_4_age_count<-week_4_age %>%
+  count(Age_Group)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display age counts
+week_4_age_count
+
+#week 8
+week_8_age<-week_8 %>%
+  mutate(Age_Group = cut(Age, 
+                         breaks = c(0, 5, 10, 15, 19),
+                         labels = c("0-5", "6-10", 
+                                    "11-15", "16-19"),
+                         include.lowest = TRUE))
+#counting age week 4
+week_8_age_count<-week_8_age %>%
+  count(Age_Group)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display age counts
+week_8_age_count
+
+#month 6
+month_6_age<-month_6 %>%
+  mutate(Age_Group = cut(Age, 
+                         breaks = c(0, 5, 10, 15, 19),
+                         labels = c("0-5", "6-10", 
+                                    "11-15", "16-19"),
+                         include.lowest = TRUE))
+#counting age week 4
+month_6_age_count<-month_6_age %>%
+  count(Age_Group)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display age counts
+month_6_age_count
+
+
+```
+
+
+creating summary statistics across visit
+
+```{r}
+
+#baseline
+baseline_summary<-baseline%>%
+  summarize(
+    Minumum_Age=min(Age),
+    Median_Age=median(Age),
+    Maximum_Age=max(Age),
+    Standard_Deviation=round(sd(Age), digits = 1)
+  )
+#displaying baseline summary statistics
+baseline_summary
+
+#week 4
+week_4_summary<-week_4%>%
+  summarize(
+    Minumum_Age=min(Age),
+    Median_Age=median(Age),
+    Maximum_Age=max(Age),
+    Standard_Deviation=round(sd(Age), digits = 1)
+  )
+#displaying week 4 summary statistics
+week_4_summary
+
+#week 8
+week_8_summary<-week_8%>%
+  summarize(
+    Minumum_Age=min(Age),
+    Median_Age=median(Age),
+    Maximum_Age=max(Age),
+    Standard_Deviation=round(sd(Age), digits = 1)
+  )
+#displaying week 8 summary statistics
+week_8_summary
+
+#month 6
+month_6_summary<-month_6%>%
+  summarize(
+    Minumum_Age=min(Age),
+    Median_Age=median(Age),
+    Maximum_Age=max(Age),
+    Standard_Deviation=round(sd(Age), digits = 1)
+  )
+#displaying baseline summary statistics
+month_6_summary
+
+
+```
+
+
+creating a bar pot for age categories across all visit
+
+```{r}
+
+
+# Creating data frame for age across all visits
+
+
+
+# Create the dataset
+age_group_df <- data.frame(
+  visits = c("Baseline", "Week 4", "Week 8", "Month 6"),
+  zero_to_five = c(48.4, 50, 48.2, 50),
+  six_to_ten = c(26.8, 26.2, 28.6, 31.7),
+  eleven_to_fifteen = c(19.1, 19.8, 19.6, 15.4),
+  sixteen_to_nineteen = c(5.7, 4, 3.6, 2.9)
+)
+
+# Reshape to long format
+combined_age_group_df_long <- age_group_df %>%
+  pivot_longer(
+    cols = -visits,
+    names_to = "Age Category",
+    values_to = "Percentage"
+  )
+
+# Reorder factor levels
+combined_age_group_df_long$visits <- factor(
+  combined_age_group_df_long$visits,
+  levels = c("Baseline", "Week 4", "Week 8", "Month 6")
+)
+
+# Create the side-by-side bar chart
+age_dist_bar <- ggplot(combined_age_group_df_long,
+                       aes(x = visits, y = Percentage, 
+                           fill = `Age Category`)) +
+  geom_bar(stat = "identity", 
+           position = position_dodge(width = 0.8), width = 0.7) +
+  labs(
+    title = "Age Group Distribution Across All Visits",
+    x = "Visits",
+    y = "Percentage"
+  ) +
+  scale_fill_manual(
+    values = c("#cb42f5", "#4287f5", "green", "orange"),
+    name = "Age Group",
+    labels = c("0–5", "6–10", "11–15", "16–19")
+  ) +
+  theme_classic() +
+  scale_y_continuous(limits = c(0, 60),
+                     breaks = seq(0, 60, by = 10))
+
+# Display the plot
+print(age_dist_bar)
+
+
+
+```
+
+
+creating missing visits reasons frequency and percentage across all visits
+
+```{r}
+
+
+#week 4 missing reasons
+
+week_4_missing<-baseline %>%
+  count(Week4_Missing)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+#displaying week 4 missing reasons 
+week_4_missing
+
+#week 8 missing reasons
+week_8_missing<-baseline %>%
+  count(Week8_Missing)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+#displaying week 8 missing reasons
+week_8_missing
+
+#month 6 missing reasons
+month_6_missing<-baseline %>%
+  count(Month6_Missing)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+#displaying month 6 missing reasons
+month_6_missing
+
+# Creating data frame for missing visits reasons
+missing_visit_df <- data.frame(
+  visits = c("Week 4", "Week 8", "Month 6"),
+  Absconded = c(0.4, 1.6, 2.4),
+  Died = c(8.1, 12.2, 19.5),
+  Discharged = c(0.8, 3.7, 6.1),
+  Loss_to_Follow_up = c(3.7, 4.9, 7.3),
+  Missing_Visit = c(2.0, 6.1, 16.7),
+  Palliative_Care = c(1.6, 1.6, 2.0),
+  Request_to_home = c(0.8, 0.8, 0.8),
+  Transferred = c(0.4, 0.4, 0.4),
+  Completed_Treatment = c(0, 0.4, 2.0),
+  Refused_Treatment = c(0, 0, 0.4)
+)
+
+# Reorder factor levels of "visits"
+missing_visit_df$visits <- factor(
+  missing_visit_df$visits,
+  levels = c("Week 4", "Week 8", "Month 6")
+)
+
+# Reshape data for ggplot
+library(tidyr)
+combined_missing_visit_df_long <- pivot_longer(missing_visit_df,
+                                               cols = -visits,
+                                               names_to = "Missing_Reason", 
+                                               values_to = "Percentage")
+
+# Create the line chart
+missing_visit_line <- ggplot(combined_missing_visit_df_long,
+                             aes(x = visits, y = Percentage, 
+                                 color = Missing_Reason, 
+                                 group = Missing_Reason)) +
+  geom_line() +
+  geom_point() +
+  labs(
+    title = "Missing Visits Reasons Trend Across All Visits",
+    x = "Visits",
+    y = "Percentage"
+  ) +
+  scale_color_manual(values = c("#f211be", "#4287f5", "green",
+                                "orange", "pink", "brown", 
+                                "#657806", "black", "yellow", 
+                                "purple"), 
+                     name = "Missing Reasons", 
+                     labels = c("Absconded", "Died", 
+                                "Discharged", "Loss to Follow up", 
+                                "Missing Visit", "Palliative Care", 
+                                "Request to home", "Transferred", 
+                                "Completed Treatment", "Refused Treatment")) +
+  theme_classic() +
+  scale_y_continuous(limits = c(0, 20), breaks = seq(0, 20, by = 1))
+
+print(missing_visit_line)
+
+
+```
+
+
+creating nutritional status across all visits
+
+```{r}
+#baseline
+baseline_nut_stat<-baseline %>%
+  mutate(nut_cat = case_when(
+    MUAC_for_age > -3 & MUAC_for_age <= -2 ~ 
+      "Moderate Acute Malnutrition",
+    MUAC_for_age <= 1 & MUAC_for_age > -2 ~ 
+      "Normal",
+    MUAC_for_age == 3 ~ "Obesity",
+    MUAC_for_age <= 3 ~ 
+      "Severe Acute Malnutrition",
+    TRUE ~ "other_value"
+  ))
+ 
+#counting nutritional status
+baseline_nutstat_count<-baseline_nut_stat %>%
+  count(nut_cat)%>%
+  mutate(percent=round(n/sum(n)*100,digits=1))
+#display baseline nutritional status
+baseline_nutstat_count
+#week 4
+week_4_nut_stat<-week_4 %>%
+  mutate(nut_cat = case_when(
+    MUAC_for_age > -3 & MUAC_for_age <= -2 ~ 
+      "Moderate Acute Malnutrition",
+    MUAC_for_age <= 1 & MUAC_for_age > -2 ~ 
+      "Normal",
+    MUAC_for_age > 1 & MUAC_for_age <= 3 ~
+      "Overweight",
+    
+    MUAC_for_age <= -3 ~
+      "Severe Acute Malnutrition",
+    TRUE ~ "other_value"
+  ))
+
+#counting nutritional status
+week_4_nutstat_count<-week_4_nut_stat %>%
+  count(nut_cat)%>%
+  mutate(percent=round(n/sum(n)*100,digits=1))
+#display week 4 nutritional status
+week_4_nutstat_count
+#week 8
+week_8_nut_stat<-week_8 %>%
+  mutate(nut_cat = case_when(
+    MUAC_for_age > -3 & MUAC_for_age <= -2 ~
+      "Moderate Acute Malnutrition",
+    MUAC_for_age <= 1 & MUAC_for_age > -2 ~ 
+      "Normal",
+    MUAC_for_age > 1 & MUAC_for_age <= 3 ~ 
+      "Overweight",
+    
+    MUAC_for_age <= -3 ~
+      "Severe Acute Malnutrition",
+    TRUE ~ "other_value"
+  ))
+#counting nutritional status
+week_8_nutstat_count<-week_8_nut_stat %>%
+  count(nut_cat)%>%
+  mutate(percent=round(n/sum(n)*100,digits=1))
+#count baseline nutritional status
+week_8_nutstat_count
+#month 6
+month_6_nut_stat<-month_6%>%
+  mutate(nut_cat = case_when(
+    MUAC_for_age > -3 & MUAC_for_age <= -2 ~
+      "Moderate Acute Malnutrition",
+    MUAC_for_age <= 1 & MUAC_for_age > -2 ~ 
+      "Normal",
+    MUAC_for_age == 3 ~ 
+      "Obesity",
+    MUAC_for_age <= 3 ~
+      "Severe Acute Malnutrition",
+    TRUE ~ "other_value"
+  ))
+
+
+
+
+```
+
+counting nutritional status
+```{r}
+
+
+month_6_nutstat_count<-month_6_nut_stat %>%
+  count(nut_cat)%>%
+  mutate(percent=round(n/sum(n)*100,digits=1))
+#count baseline nutritional status
+month_6_nutstat_count 
+
+#creating a data frame for nutritional status
+
+nut_stat_df <- data.frame(
+  visits = c("Baseline", "Week 4", "Week 8", "Month 6"),
+  normal = c(59.3, 65.8, 76.8, 95.2),
+  mam = c(28.5, 26.7, 11.3, 4.8),
+  overweight = c(0, 0.5, 7.7, 0),
+  obesity = c(0.4, 0, 0, 0),
+  sam = c(11.8, 6.9, 4.2, 0)
+  
+)
+
+# Reorder factor levels of "visits"
+nut_stat_df$visits <- factor(
+  nut_stat_df$visits,
+  levels = c("Baseline", "Week 4", "Week 8", "Month 6")
+)
+
+# Reshape the data to long format
+combined_nut_stat_df_long <- tidyr::pivot_longer(
+  nut_stat_df,
+  cols = c("mam", "normal", "overweight", "obesity", "sam"),
+  names_to = "Nutritional Status",
+  values_to = "Percentage"
+)
+
+# Create the side-by-side bar chart
+nut_stat_dist_bar<-ggplot(combined_nut_stat_df_long, 
+                          aes(x = visits, y = Percentage,
+                              fill = `Nutritional Status`)) +
+  geom_bar(stat = "identity", 
+           position = position_dodge(width = 0.8), width = 0.7) +
+  labs(
+    title = "Nutritional Status Across All Visits",
+    x = "Visits",
+    y = "Percentage"
+  ) +
+  scale_fill_manual(values = c("green", "blue",
+                               "purple", "orange", "red"), 
+                    name = "Nutritional Status", labels =
+                      c("Moderate Acute Malnutrition", 
+                        "Normal", "Obesity", "Overweight",
+                        "Severe Acute Malnutrition")) +
+  theme_classic() +
+  scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, by = 10))
+
+# Displaying the bar chart
+print(nut_stat_dist_bar)
+
+
+
+
+```
+
+creating nutritional status by age across all visits
+
+
+```{r}
+
+#baseline
+baseline_nut<-baseline_age %>%
+  mutate(nut_cat = case_when(
+    MUAC_for_age > -3 & MUAC_for_age <= -2 ~
+      "Moderate Acute Malnutrition",
+    MUAC_for_age <= 1 & MUAC_for_age > -2 ~ 
+      "Normal",
+    MUAC_for_age == 3 ~ "Obesity",
+    MUAC_for_age <= 3 ~ "Severe Acute Malnutrition",
+    TRUE ~ "other_value"
+  ))
+  
+#count nutritional status by age
+baseline_nut_count<-baseline_nut %>%
+  group_by(Age_Group)%>%
+  count(nut_cat)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display baseline nutritional status
+baseline_nut_count
+
+#week 4
+week_4_nut<-week_4_age %>%
+  mutate(nut_cat = case_when(
+    MUAC_for_age > -3 & MUAC_for_age <= -2 ~ 
+      "Moderate Acute Malnutrition",
+    MUAC_for_age <= 1 & MUAC_for_age > -2 ~ 
+      "Normal",
+    MUAC_for_age > 1 & MUAC_for_age <= 3 ~ 
+      "Overweight",
+    
+    MUAC_for_age <= -3 ~ "Severe Acute Malnutrition",
+    TRUE ~ "other_value"
+  ))
+
+#count nutritional status by age
+week_4_nut_count<-week_4_nut %>%
+  group_by(Age_Group)%>%
+  count(nut_cat)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+
+#display week 4 nutritional status
+week_4_nut_count
+#week 8
+week_8_nut<-week_8_age %>%
+  mutate(nut_cat = case_when(
+    MUAC_for_age > -3 & MUAC_for_age <= -2 ~ 
+      "Moderate Acute Malnutrition",
+    MUAC_for_age <= 1 & MUAC_for_age > -2 ~
+      "Normal",
+    MUAC_for_age > 1 & MUAC_for_age <= 3 ~
+      "Overweight",
+    
+    MUAC_for_age <= -3 ~ 
+      "Severe Acute Malnutrition",
+    TRUE ~ "other_value"
+  ))
+
+#count nutritional status by age
+week_8_nut_count<-week_8_nut %>%
+  group_by(Age_Group)%>%
+  count(nut_cat)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+
+#display week 8 nutritional status
+week_8_nut_count
+
+#month 6
+month_6_nut<-month_6_age %>%
+  mutate(nut_cat = case_when(
+    MUAC_for_age > -3 & MUAC_for_age <= -2 ~
+      "Moderate Acute Malnutrition",
+    MUAC_for_age <= 1 & MUAC_for_age > -2 ~ 
+      "Normal",
+    MUAC_for_age == 3 ~ "Obesity",
+    MUAC_for_age <= 3 ~
+      "Severe Acute Malnutrition",
+    TRUE ~ "other_value"
+  ))
+
+#count nutritional status by age
+month_6_nut_count<-month_6_nut %>%
+  group_by(Age_Group)%>%
+  count(nut_cat)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display month 6 nutritional status
+month_6_nut_count
+
+# Combine all the data frames into one for ease of plotting
+all_data <- bind_rows(
+  mutate(baseline_nut_count, Timepoint = "Baseline"),
+  mutate(week_4_nut_count, Timepoint = "Week 4"),
+  mutate(week_8_nut_count, Timepoint = "Week 8"),
+  mutate(month_6_nut_count, Timepoint = "Month 6")
+)
+
+# Create the side-by-side bar chart with stacked components
+nut_stat_age_bar<-ggplot(all_data, 
+                         aes(x = Age_Group,
+                             y = percent, fill = nut_cat)) +
+  geom_bar(stat = "identity", 
+           position = "stack") +
+  facet_wrap(~Timepoint) +
+  labs(title = "Nutritional Status by Age Group Over Time",
+       x = "Age Group",
+       y = "Percentage",
+       fill = "Nutritional Status") +
+  theme_classic()
+
+#display the bar
+print(nut_stat_age_bar)
+
+
+```
+
+
+creating nutritionalsupport frequency and percentage across all visits
+
+```{r}
+
+
+#baseline f75 count
+baseline_75<-baseline%>%
+  count(F75_FYesNoNo)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display baseline f75 
+baseline_75
+
+#baseline peanuts count
+baseline_peanuts<-baseline%>%
+  count(Peanuts)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display baseline peanuts 
+baseline_peanuts
+
+#baseline Smoothie count
+baseline_Smoothie<-baseline %>%
+  count(Smoothie)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display baseline peanuts 
+baseline_Smoothie
+
+#baseline Hospital_meal count
+baseline_Hospital_meal<-baseline %>%
+  count(Hospital_meal)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display baseline peanuts 
+baseline_Hospital_meal
+
+#baseline Special_Porridge count
+baseline_Special_Porridge<-baseline%>%
+  count(Special_Porridge)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display baseline Special_Porridge
+baseline_Special_Porridge
+
+#week 4 f75 count
+week_4_75<-week_4 %>%
+  count(F75_F100)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display week 4 f75 
+week_4_75
+
+#week 4 peanuts count
+week_4_peanuts<-week_4 %>%
+  count(Peanuts)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display week 4 peanuts 
+week_4_peanuts
+
+#week 4 Smoothie count
+week_4_Smoothie<-week_4 %>%
+  count(Smoothie)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display week 4 smoothie
+week_4_Smoothie
+
+#week 4 Hospital_meal count
+week_4_Hospital_meal<-week_4 %>%
+  count(Hospital_meal)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display week 4 peanuts 
+week_4_Hospital_meal
+
+#week 4 Special_Porridge count
+week_4_Special_Porridge<-week_4 %>%
+  count(Special_Porridge)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display week 4 Special_Porridge
+week_4_Special_Porridge
+
+#week 8 f75 count
+week_8_75<-week_8 %>%
+  count(F75_F100)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display week 8 f75 
+week_8_75
+
+#week 8 peanuts count
+week_8_peanuts<-week_8 %>%
+  count(Peanuts)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display week 8 peanuts 
+week_8_peanuts
+
+#week 8 Smoothie count
+week_8_Smoothie<-week_8 %>%
+  count(Smoothie)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display week 8 peanuts 
+week_8_Smoothie
+
+#week 8 Hospital_meal count
+week_8_Hospital_meal<-week_8 %>%
+  count(Hospital_meal)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display week 8 peanuts 
+week_8_Hospital_meal
+
+#baseline Special_Porridge count
+baseline_Special_Porridge<-week_8 %>%
+  count(Special_Porridge)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display baseline Special_Porridge
+baseline_Special_Porridge
+
+#month 6 f75 count
+month_6_75<-month_6 %>%
+  count(F75_F100)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display month 6 f75 
+month_6_75
+
+#month 6 peanuts count
+month_6_peanuts<-month_6%>%
+  count(Peanuts)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display month 6 peanuts 
+month_6_peanuts
+
+#month 6 Smoothie count
+month_6_Smoothie<-month_6 %>%
+  count(Smoothie)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display week 4 peanuts 
+month_6_Smoothie
+
+#month 6 Hospital_meal count
+month_6_Hospital_meal<-month_6%>%
+  count(Hospital_meal)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display month 6 peanuts 
+month_6_Hospital_meal
+
+#week 4 Special_Porridge count
+month_6_Special_Porridge<-month_6 %>%
+  count(Special_Porridge)%>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display month 6 Special_Porridge
+month_6_Special_Porridge
+
+
+```
+
+
+creating data frame for nutritional support
+
+```{r}
+
+nut_sup_df <- data.frame(
+  visits = c("Baseline", "Week 4", "Week 8", "Month 6"),
+  f_75_100 = c(3.7, 5.9, 3, 1),
+  peanuts = c(20.7, 26.2, 29.8, 27.9),
+  smoothie = c(82.9, 87.1, 89.3, 84.6),
+  hospital_meal = c(85.8, 89.6,95.2, 89.4),
+  special_porridge = c(68.7, 80.2, 79.2,85.9)
+  
+)
+
+# Reorder factor levels of "visits"
+nut_sup_df$visits <- factor(
+  nut_sup_df$visits,
+  levels = c("Baseline", "Week 4", "Week 8", "Month 6")
+)
+
+# Reshape the data to long format
+combined_nut_sup_df_long <- tidyr::pivot_longer(
+  nut_sup_df,
+  cols = c("f_75_100", "peanuts", "smoothie",
+           "hospital_meal", "special_porridge"),  
+  names_to = "Nutritional Support",
+  values_to = "Percentage"
+)
+
+# Create the side-by-side bar chart
+nut_sup__bar<-ggplot(combined_nut_sup_df_long, 
+                     aes(x = visits, y = Percentage,
+                         fill = `Nutritional Support`)) +
+  geom_bar(stat = "identity", 
+           position = position_dodge(width = 0.8), 
+           width = 0.7) +
+  labs(
+    title = "Nutritional Support Across All Visits",
+    x = "Visits",
+    y = "Percentage"
+  ) +
+  scale_fill_manual(values = c("green", "blue",
+                               "purple", "orange", "red"),
+                    name = "Nutritional Support", 
+                    labels = c("F75/F100", 
+                               "Hospital Meal", 
+                               "Peanut", "Smoothie", 
+                               "Special Porridge")) +
+  theme_classic() +
+  scale_y_continuous(limits = c(0, 100),
+                     breaks = seq(0, 100, by = 10))
+
+# Displaying the bar chart
+print(nut_sup__bar)
+
+
+
+```
+
+
+nutritional advice frequency and percent across all visits
+
+```{r}
+
+
+baseline_nut_advice<-baseline %>%
+  count(Nut_advice) %>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display baseline sex 
+baseline_nut_advice
+week_4_nut_advice<-week_4 %>%
+  count(Nut_advice) %>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display week 4 sex 
+week_4_nut_advice
+week_8_nut_advice<-week_8 %>%
+  count(Nut_advice) %>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display week 8 sex 
+week_8_nut_advice
+month_6_nut_advice<-month_6 %>%
+  count(Nut_advice) %>%
+  mutate(percentage=round(n/sum(n)*100, digits = 1))
+#display month 6 sex 
+month_6_nut_advice
+
+
+```
+
+
+Creating data frame for nutritional advice across all visits
+
+```{r}
+
+nut_adv_df <- data.frame(
+  visits = c("Baseline", "Week 4", "Week 8", 
+             "Month 6"),
+  No = c(15.9, 8.9, 6, 9.6),
+  Yes = c(84.1, 91.1, 94, 90.4)
+)
+
+# Reorder factor levels of "visits"
+nut_adv_df$visits <- factor(nut_adv_df$visits, 
+                            levels = c("Baseline", 
+                                       "Week 4",
+                                       "Week 8", "Month 6"))
+
+# Reshape the data to long format
+combined_nut_adv_df_long <- tidyr::pivot_longer(nut_adv_df, 
+                                                cols = c("No", "Yes"), 
+                                                names_to = "Nutritional Advice", 
+                                                values_to = "Percentage")
+
+# Create the side-by-side bar chart
+nut_adv_bar <- ggplot(combined_nut_adv_df_long, aes(x = visits, y = Percentage, 
+                                                    fill = 
+                                                      `Nutritional Advice`)) +
+  geom_bar(stat = "identity", position = position_dodge(width = 0.8), width = 
+             0.7) +
+  labs(
+    title = "Nutritional Advice Across All Visits",
+    x = "Visits",
+    y = "Percentage"
+  ) +
+  scale_fill_manual(values = c("green", "#4287f5"), name = "Nutritional Advice",
+                    labels = c("No", "Yes")) +
+  theme_classic() +  # Change to theme_minimal for a cleaner look
+  scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, by = 10))
+
+# Displaying the bar chart
+print(nut_adv_bar)
+
+
+```
+
+
+creating feeding problem frequency and percentage across all visits
+
+```{r}
+
+
+#baseline
+baseline_feed<-baseline %>%
+  mutate(feeding_problem =ifelse(
+    Loss_appetite_or_nausea == "Yes" | Diarrhea == "Yes"| Mucositis == "Yes" |
+      Others_or_Anatomical_tumor == "Yes",
+    "Yes",
+    "No"
+  ))
+#count feeding problem
+baseline_feed_prob<-baseline_feed %>%
+  count(feeding_problem)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display baseline feeding problem
+baseline_feed_prob
+
+#week 4
+week_4_feed<-week_4 %>%
+  mutate(feeding_problem =ifelse(
+    Loss_appetite_or_nausea == "Yes" | Diarrhea == "Yes"| Mucositis == "Yes" | 
+      Others_or_Anatomical_tumor == "Yes",
+    "Yes",
+    "No"
+  ))
+#count feeding problem
+week_4_feed_prob<-week_4_feed %>%
+  count(feeding_problem)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display week 4 feeding problem
+week_4_feed_prob
+
+#week 8
+week_8_feed<-week_8 %>%
+  mutate(feeding_problem =ifelse(
+    Loss_appetite_or_nausea == "Yes" | Diarrhea == "Yes"| Mucositis == "Yes" | 
+      Others_or_Anatomical_tumor == "Yes",
+    "Yes",
+    "No"
+  ))
+#count feeding problem
+week_8_feed_prob<-week_8_feed %>%
+  count(feeding_problem)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display week 8 feeding problem
+week_8_feed_prob
+
+#month 6
+month_6_feed<-month_6 %>%
+  mutate(feeding_problem =ifelse(
+    Loss_appetite_or_nausea == "Yes" | Diarrhea == "Yes"| Mucositis == "Yes" | 
+      Others_or_Anatomical_tumor == "Yes",
+    "Yes",
+    "No"
+  ))
+#count feeding problem
+month_6_feed_prob<-month_6_feed %>%
+  count(feeding_problem)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display month 6 feeding problem
+month_6_feed_prob
+
+
+
+```
+
+
+Creating feeding problem graphs
+
+```{r}
+
+#creating feeding problem data frame
+feed_problem_df <- data.frame(
+  visits = c("Baseline", "Week 4", "Week 8", "Month 6"),
+  No = c(16.3, 3, 48.2, 81.7),
+  Yes = c(83.7, 97, 51.8, 18.3)
+)
+
+
+feed_problem_df$visits <- factor(feed_problem_df$visits, levels = c("Baseline",
+                                                                    "Week 4",
+                                                                    "Week 8", 
+                                                                    "Month 6"))
+
+combined_feed_df_long <- tidyr::pivot_longer(feed_problem_df, cols = c("No", 
+                                                                       "Yes"), 
+                                             names_to = "Feeding Problem", 
+                                             values_to = "Percentage")
+
+# Adjusted width in geom_bar
+feed_prob_bar <- ggplot(combined_feed_df_long, aes(x = factor(visits, 
+                                                         levels = c("Baseline", 
+                                                                    "Week 4",
+                                                                    "Week 8", 
+                                                                    "Month 6")),
+                                                   y = Percentage, 
+                                                   fill = `Feeding Problem`)) +
+  geom_bar(stat = "identity", position = position_dodge(width = 0.9), width =
+             0.7) +
+  labs(
+    title = " Feeding Problem Response Across All Visits",
+    x = "Visits",
+    y = "Percentage"
+  ) +
+  scale_fill_manual(values = c("#157a30", "#bd0b0b"), 
+                    name = "Feeding Problem Response", 
+                    labels = c("No", "Yes")) +
+  theme_classic() +
+  scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, by = 10))
+
+# Displaying the feeding problem bar chart
+print(feed_prob_bar)
+
+
+```
+
+
+ creating feeding problem distribution frequency and percent
+ 
+```{r}
+
+
+#baseline
+
+#nausea or loss of appetite
+nausea_baseline<-baseline %>%
+  count(Loss_appetite_or_nausea)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+#display nausea or loss or appetite
+nausea_baseline
+
+#Diarrhea
+dirrhea_baseline<-baseline %>%
+  count(Diarrhea)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display diarrhea
+dirrhea_baseline
+
+#mucositis
+mucositis_baseline<-baseline %>%
+  count(Mucositis)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display mucositis
+mucositis_baseline
+
+#other or anatomical tumor
+other_baseline<-baseline %>%
+  count(Others_or_Anatomical_tumor)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display other or anatomical tumor
+other_baseline
+
+#week 4
+  
+#nausea or loss of appetite
+nausea_week_4<-week_4 %>%
+  count(Loss_appetite_or_nausea)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+#display nausea or loss or appetite
+nausea_week_4
+
+#Diarrhea
+dirrhea_week_4<-week_4 %>%
+  count(Diarrhea)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display diarrhea
+dirrhea_week_4
+
+#mucositis
+mucositis_week_4<-week_4 %>%
+  count(Mucositis)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display mucositis
+mucositis_week_4
+
+#other or anatomical tumor
+other_week_4<-week_4 %>%
+  count(Others_or_Anatomical_tumor)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display other or anatomical tumor
+other_week_4
+
+
+#week 8
+
+#nausea or loss of appetite
+nausea_week_8<-week_8 %>%
+  count(Loss_appetite_or_nausea)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+#display nausea or loss or appetite
+nausea_week_8
+
+#Diarrhea
+dirrhea_week_8<-week_8 %>%
+  count(Diarrhea)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display diarrhea
+dirrhea_week_8
+
+#mucositis
+mucositis_week_8<-week_8 %>%
+  count(Mucositis)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display mucositis
+mucositis_week_8
+
+#other or anatomical tumor
+other_week_8<-week_8 %>%
+  count(Others_or_Anatomical_tumor)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display other or anatomical tumor
+other_week_8
+
+
+#week 8
+
+#nausea or loss of appetite
+nausea_month_6<-month_6 %>%
+  count(Loss_appetite_or_nausea)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+#display nausea or loss or appetite
+nausea_month_6
+
+#Diarrhea
+dirrhea_month_6<-month_6 %>%
+  count(Diarrhea)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display diarrhea
+dirrhea_month_6
+
+#mucositis
+mucositis_month_6<-month_6 %>%
+  count(Mucositis)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display mucositis
+mucositis_month_6
+
+#other or anatomical tumor
+other_month_6<-month_6 %>%
+  count(Others_or_Anatomical_tumor)%>%
+  mutate(percent=round(n/sum(n)*100, digits = 1))
+
+#display other or anatomical tumor
+other_month_6
+
+
+
+```
+ 
+creating a data frame for feeding problem distribution
+
+```{r}
+feed_dist_df <- data.frame(
+  visits = c("Baseline", "Week 4", "Week 8", "Month 6"),
+  nausea = c(67.1, 57.4, 46.4, 13),
+  diarrhea = c(4.5, 22.3, 4.2, 5),
+ mucositis = c(6.9, 19.3, 6, 4),
+ other = c(64.6, 59.4,38.7, 13)
+ 
+)
+```
+
+feed_dist_df
+
+plotting side by side bar chart 
+
+```{r}
+feed_dist_df$visits <- factor(
+  feed_dist_df$visits,
+  levels = c("Baseline", "Week 4", "Week 8", "Month 6")
+)
+```
+
+
+Reshape the data to long format
+```{r}
+combined_feed_dist_df_long <- tidyr::pivot_longer(
+  feed_dist_df,
+  cols = c("nausea", "diarrhea", "mucositis", "other"),  
+  names_to = "Feeding Problem",
+  values_to = "Percentage"
+)
+```
+
+ Create the side-by-side bar chart
+ 
+```{r}
+
+feed_pro_bar <- ggplot(combined_feed_dist_df_long, 
+                       aes(x = visits, 
+                       y = Percentage,
+                      fill = `Feeding Problem`)) +
+  geom_bar(stat = "identity", position = position_dodge(width = 0.8),
+           width = 0.7) +
+  labs(
+    title = "Feeding Problem Distribution Across All Visits",
+    x = "Visits",
+    y = "Percentage"
+  ) +
+  scale_fill_manual(values = c("green", "blue", "purple", "orange"), 
+                    name = "Feeding Problem", 
+                    labels = c("Diarrhea", 
+                              "Mucositis",
+                              "Loss of Appetite or Nausea or Vomiting",
+                              "Other or Anatomical Tumor")) +
+  theme_classic() +
+  scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, by = 10))
+
+# Displaying the bar chart
+print(feed_pro_bar)
+
+```
+ HYPOTHESIS TEST
+ 
+ 
+```{r}
+#creating a contingency table for all visits
+#create nutritional status
+#baseline
+baseline_nut_stat<-baseline %>%
+  mutate(nut_cat = case_when(
+    MUAC_for_age > -3 & MUAC_for_age <= -2 ~ "Moderate Acute Malnutrition",
+    MUAC_for_age <= 1 & MUAC_for_age > -2 ~ "Normal",
+    MUAC_for_age == 3 ~ "Obesity",
+    MUAC_for_age <= 3 ~ "Severe Acute Malnutrition",
+    TRUE ~ "other_value"
+  ))
+#create feeding problem
+
+baseline_feed<-baseline_nut_stat %>%
+  mutate(feeding_problem =ifelse(
+    Loss_appetite_or_nausea == "Yes" | Diarrhea == "Yes"| Mucositis == "Yes" 
+    | Others_or_Anatomical_tumor == "Yes",
+    "Yes",
+    "No"
+  ))
+
+#select only nutritional status and feeding problem
+baseline_feed_nut<-baseline_feed%>%
+  select(ID, nut_cat, feeding_problem)
+
+View(baseline_feed_nut)
+#create a contingency table
+baseline_table<-table(baseline_feed_nut$nut_cat,
+                      baseline_feed_nut$feeding_problem)
+
+#display baseline table
+baseline_table
+
+#calculate chi-square
+
+x_test<-chisq.test(baseline_table)
+
+#display chi-square
+print(x_test)
+
+#week 4
+#create nutritional status
+week_4_nut_stat<-week_4 %>%
+  mutate(nut_cat = case_when(
+    MUAC_for_age > -3 & MUAC_for_age <= -2 ~ "Moderate Acute Malnutrition",
+    MUAC_for_age <= 1 & MUAC_for_age > -2 ~ "Normal",
+    MUAC_for_age > 1 & MUAC_for_age <= 3 ~ "Overweight",
+    
+    MUAC_for_age <= -3 ~ "Severe Acute Malnutrition",
+    TRUE ~ "other_value"
+  ))
+#create feeding problem
+
+week_4_feed<-week_4_nut_stat %>%
+  mutate(feeding_problem =ifelse(
+    Loss_appetite_or_nausea == "Yes" | Diarrhea == "Yes"| 
+      Mucositis == "Yes" | Others_or_Anatomical_tumor == "Yes",
+    "Yes",
+    "No"
+  ))
+
+#select only nutritional status and feeding problem
+week_4_feed_nut<-week_4_feed%>%
+  select(ID, nut_cat, feeding_problem)
+#display
+View(week_4_feed_nut)
+#create a contingency table
+week_4_table<-table(week_4_feed_nut$nut_cat, 
+                    week_4_feed_nut$feeding_problem)
+
+#display baseline table
+week_4_table
+
+#calculate chi-square
+
+x_test<-chisq.test(week_4_table)
+
+#display chi-square
+print(x_test)
+
+#week 8
+#create nutritional status
+week_8_nut_stat<-week_8 %>%
+  mutate(nut_cat = case_when(
+    MUAC_for_age > -3 & MUAC_for_age <= -2 ~ "Moderate Acute Malnutrition",
+    MUAC_for_age <= 1 & MUAC_for_age > -2 ~ "Normal",
+    MUAC_for_age > 1 & MUAC_for_age <= 3 ~ "Overweight",
+    
+    MUAC_for_age <= -3 ~ "Severe Acute Malnutrition",
+    TRUE ~ "other_value"
+  ))
+#create feeding problem
+
+week_8_feed<-week_8_nut_stat %>%
+  mutate(feeding_problem =ifelse(
+    Loss_appetite_or_nausea == "Yes" | Diarrhea == "Yes"| 
+      Mucositis == "Yes" | Others_or_Anatomical_tumor == "Yes",
+    "Yes",
+    "No"
+  ))
+
+#select only nutritional status and feeding problem
+week_8_feed_nut<-week_8_feed%>%
+  select(ID, nut_cat, feeding_problem)
+#display
+View(week_8_feed_nut)
+#create a contingency table
+week_8_table<-table(week_8_feed_nut$nut_cat, week_8_feed_nut$feeding_problem)
+
+#display baseline table
+week_8_table
+
+#calculate chi-square
+
+x_test<-chisq.test(week_8_table)
+
+#display chi-square
+print(x_test)
+
+#month 6
+#create nutritional status
+month_6_nut_stat<-month_6 %>%
+  mutate(nut_cat = case_when(
+    MUAC_for_age > -3 & MUAC_for_age <= -2 ~ "Moderate Acute Malnutrition",
+    MUAC_for_age <= 1 & MUAC_for_age > -2 ~ "Normal",
+    MUAC_for_age == 3 ~ "Obesity",
+    MUAC_for_age <= 3 ~ "Severe Acute Malnutrition",
+    TRUE ~ "other_value"
+  ))
+#create feeding problem
+month_6_feed<-month_6_nut_stat %>%
+  mutate(feeding_problem =ifelse(
+    Loss_appetite_or_nausea == "Yes" | Diarrhea == "Yes"|
+      Mucositis == "Yes" | Others_or_Anatomical_tumor == "Yes",
+    "Yes",
+    "No"
+  ))
+
+#select only nutritional status and feeding problem
+month_6_feed_nut<-month_6_feed%>%
+  select(ID, nut_cat, feeding_problem)
+#display
+View(month_6_feed_nut)
+#create a contingency table
+month_6_table<-table(month_6_feed_nut$nut_cat, month_6_feed_nut$feeding_problem)
+
+#display baseline table
+month_6_table
+
+#calculate chi-square
+
+x_test<-chisq.test(month_6_table)
+
+#display chi-square
+print(x_test)
+
+
+```
+ 
+
+
+ 
+
+
+ 
+

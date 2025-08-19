@@ -1,0 +1,5 @@
+"0","week_8_nut_advice<-week_8 %>%"
+"0","  count(Nut_advice) %>%"
+"0","  mutate(percentage=round(n/sum(n)*100, digits = 1))"
+"0","#display week 8 sex "
+"0","week_8_nut_advice"

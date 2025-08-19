@@ -1,0 +1,7 @@
+"0",""
+"0","#month 6 f75 count"
+"0","month_6_75<-month_6 %>%"
+"0","  count(F75_F100)%>%"
+"0","  mutate(percentage=round(n/sum(n)*100, digits = 1))"
+"0","#display month 6 f75 "
+"0","month_6_75"

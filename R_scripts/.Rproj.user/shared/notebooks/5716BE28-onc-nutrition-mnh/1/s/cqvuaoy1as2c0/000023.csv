@@ -1,0 +1,7 @@
+"0",""
+"0","#month 6 missing reasons"
+"0","month_6_missing<-baseline %>%"
+"0","  count(Month6_Missing)%>%"
+"0","  mutate(percent=round(n/sum(n)*100, digits = 1))"
+"0","#displaying month 6 missing reasons"
+"0","month_6_missing"

@@ -1,0 +1,7 @@
+"0",""
+"0","#baseline Special_Porridge count"
+"0","baseline_Special_Porridge<-baseline%>%"
+"0","  count(Special_Porridge)%>%"
+"0","  mutate(percentage=round(n/sum(n)*100, digits = 1))"
+"0","#display baseline Special_Porridge"
+"0","baseline_Special_Porridge"

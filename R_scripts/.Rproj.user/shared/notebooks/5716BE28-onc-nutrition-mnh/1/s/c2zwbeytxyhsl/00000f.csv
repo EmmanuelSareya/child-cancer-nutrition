@@ -1,0 +1,7 @@
+"0",""
+"0",""
+"0","baseline_nut_advice<-baseline %>%"
+"0","  count(Nut_advice) %>%"
+"0","  mutate(percentage=round(n/sum(n)*100, digits = 1))"
+"0","#display baseline sex "
+"0","baseline_nut_advice"

@@ -1,0 +1,7 @@
+"0",""
+"0","#baseline Smoothie count"
+"0","baseline_Smoothie<-baseline %>%"
+"0","  count(Smoothie)%>%"
+"0","  mutate(percentage=round(n/sum(n)*100, digits = 1))"
+"0","#display baseline peanuts "
+"0","baseline_Smoothie"

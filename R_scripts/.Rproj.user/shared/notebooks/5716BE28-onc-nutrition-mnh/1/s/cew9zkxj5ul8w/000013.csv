@@ -1,0 +1,5 @@
+"0","month_6_sex<-month_6 %>%"
+"0","  count(sex) %>%"
+"0","  mutate(percentage=round(n/sum(n)*100, digits = 1))"
+"0","#display month 6 sex "
+"0","month_6_sex"

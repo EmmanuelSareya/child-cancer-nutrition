@@ -1,0 +1,7 @@
+"0",""
+"0","#week 4 Special_Porridge count"
+"0","week_4_Special_Porridge<-week_4 %>%"
+"0","  count(Special_Porridge)%>%"
+"0","  mutate(percentage=round(n/sum(n)*100, digits = 1))"
+"0","#display week 4 Special_Porridge"
+"0","week_4_Special_Porridge"

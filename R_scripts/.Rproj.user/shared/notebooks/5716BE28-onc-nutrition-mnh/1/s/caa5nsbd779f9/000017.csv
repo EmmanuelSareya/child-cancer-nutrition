@@ -1,0 +1,7 @@
+"0",""
+"0",""
+"0","month_6_nutstat_count<-month_6_nut_stat %>%"
+"0","  count(nut_cat)%>%"
+"0","  mutate(percent=round(n/sum(n)*100,digits=1))"
+"0","#count baseline nutritional status"
+"0","month_6_nutstat_count "

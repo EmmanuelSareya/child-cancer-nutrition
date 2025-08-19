@@ -1,0 +1,7 @@
+"0",""
+"0","#month 6 Hospital_meal count"
+"0","month_6_Hospital_meal<-month_6%>%"
+"0","  count(Hospital_meal)%>%"
+"0","  mutate(percentage=round(n/sum(n)*100, digits = 1))"
+"0","#display month 6 peanuts "
+"0","month_6_Hospital_meal"

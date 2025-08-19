@@ -1,0 +1,8 @@
+"0","feed_dist_df <- data.frame("
+"0","  visits = c(""Baseline"", ""Week 4"", ""Week 8"", ""Month 6""),"
+"0","  nausea = c(67.1, 57.4, 46.4, 13),"
+"0","  diarrhea = c(4.5, 22.3, 4.2, 5),"
+"0"," mucositis = c(6.9, 19.3, 6, 4),"
+"0"," other = c(64.6, 59.4,38.7, 13)"
+"0"," "
+"0",")"

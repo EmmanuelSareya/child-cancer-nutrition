@@ -1,0 +1,6 @@
+"0","combined_feed_dist_df_long <- tidyr::pivot_longer("
+"0","  feed_dist_df,"
+"0","  cols = c(""nausea"", ""diarrhea"", ""mucositis"", ""other""),  "
+"0","  names_to = ""Feeding Problem"","
+"0","  values_to = ""Percentage"""
+"0",")"

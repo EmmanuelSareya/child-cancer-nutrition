@@ -1,0 +1,8 @@
+"0",""
+"0",""
+"0","#baseline f75 count"
+"0","baseline_75<-baseline%>%"
+"0","  count(F75_FYesNoNo)%>%"
+"0","  mutate(percentage=round(n/sum(n)*100, digits = 1))"
+"0","#display baseline f75 "
+"0","baseline_75"

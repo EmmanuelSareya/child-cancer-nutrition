@@ -1,0 +1,7 @@
+"0",""
+"0","#week 8 missing reasons"
+"0","week_8_missing<-baseline %>%"
+"0","  count(Week8_Missing)%>%"
+"0","  mutate(percent=round(n/sum(n)*100, digits = 1))"
+"0","#displaying week 8 missing reasons"
+"0","week_8_missing"

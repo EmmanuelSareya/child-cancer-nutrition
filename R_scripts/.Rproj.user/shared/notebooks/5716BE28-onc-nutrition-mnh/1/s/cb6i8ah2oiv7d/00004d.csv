@@ -1,0 +1,7 @@
+"0",""
+"0","#week 8 peanuts count"
+"0","week_8_peanuts<-week_8 %>%"
+"0","  count(Peanuts)%>%"
+"0","  mutate(percentage=round(n/sum(n)*100, digits = 1))"
+"0","#display week 8 peanuts "
+"0","week_8_peanuts"
